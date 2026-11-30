@@ -293,5 +293,28 @@
     "text": "Мене звати Олександра Ярош, і я - професійна фотографка\n\nВзаємодіючи зі світом, я завжди прагнула почути, розгадати та пізнати людей глибше. Це спонукало мене досліджувати мистецтво фотографії, де я можу перетворити своє бачення на візуальну історію, зупиняючи найцінніші моменти у кадрі\n\nДля мене фотографія - це завжди про людину та атмосферу\nТому кожна наша співпраця будується не лише на моєму професійному досвіді, але й на стовідсотковій залученості, щирій увазі та бажанні показати вашу справжність",
     "photo_url": ""
   }
+},
+{
+  "model": "yarosh_website.photosessiontype",
+  "pk": 7,
+  "fields": {
+    "name": "????? ??????",
+    "search_name": "????? ??????",
+    "order": 6
+  }
+},
+{
+  "model": "yarosh_website.photosession",
+  "pk": 27,
+  "fields": {
+    "title": "LoveStory ^ Sophia",
+    "search_title": "lovestory ^ sophia",
+    "photo_type": 7,
+    "cover_url": "https://lh3.googleusercontent.com/d/1QIyn1lpyw75Ra-ECESL0u7IqyhVWf9G2",
+    "drive_folder_url": "https://drive.google.com/drive/folders/1Qo-uDEeQMfSDWXZp1eLVwGgg3XjEI5ty?usp=sharing",
+    "created_at": "2026-11-29T22:51:55.534128Z",
+    "order": 0,
+    "is_active": true
+  }
 }
 ]
