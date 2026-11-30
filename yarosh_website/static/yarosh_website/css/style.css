@@ -1442,20 +1442,29 @@ body.auth-site .site-main {
 .auth-submit {
     min-height: 3.1rem;
     margin-top: 0.3rem;
-    border: 1px solid transparent;
+    border: 0;
     border-radius: 999px;
-    background: #62b44f;
-    background-image: none;
+    background: linear-gradient(90deg, #35702f 0%, #62b44f 42%, #8df178 100%);
+    background-size: 200% 100%;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-clip: border-box;
+    overflow: hidden;
     color: #173313;
     font-weight: 700;
-    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
 .auth-submit:hover,
 .auth-submit:focus-visible {
     transform: translateY(-1px);
-    background: #70c85d;
-    background-image: none;
+    background: linear-gradient(90deg, #35702f 0%, #62b44f 42%, #8df178 100%);
+    background-size: 200% 100%;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-clip: border-box;
     box-shadow: 0 0 1rem rgba(53, 112, 47, 0.48);
 }
 
