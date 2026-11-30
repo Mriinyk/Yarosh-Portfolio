@@ -11,13 +11,22 @@ if (siteHeader instanceof HTMLElement && "ResizeObserver" in window) {
 
 const authCard = document.querySelector(".auth-card");
 const currentUrl = new URL(window.location.href);
+const authPage = document.querySelector(".auth-page[data-auth-view]");
+const currentView = authPage instanceof HTMLElement
+    ? authPage.dataset.authView
+    : "";
+const transitionDirection = currentView === "signup" ? "back" : "forward";
+const incomingDirection = currentUrl.searchParams.get("auth_direction");
 
 window.scrollTo(0, 0);
 
 if (currentUrl.searchParams.has("auth_flip") && authCard instanceof HTMLElement) {
     currentUrl.searchParams.delete("auth_flip");
+    currentUrl.searchParams.delete("auth_direction");
     window.history.replaceState(window.history.state, "", currentUrl);
-    authCard.classList.add("is-flipping-in");
+    authCard.classList.add(
+        incomingDirection === "back" ? "is-flipping-in-back" : "is-flipping-in-forward"
+    );
 }
 
 document.addEventListener("click", (event) => {
@@ -44,8 +53,11 @@ document.addEventListener("click", (event) => {
         return;
     }
 
-    authCard.classList.add("is-flipping-out");
+    authCard.classList.add(
+        transitionDirection === "back" ? "is-flipping-out-back" : "is-flipping-out-forward"
+    );
     const destination = new URL(link.href);
     destination.searchParams.set("auth_flip", "1");
+    destination.searchParams.set("auth_direction", transitionDirection);
     window.setTimeout(() => window.location.assign(destination), 620);
 });

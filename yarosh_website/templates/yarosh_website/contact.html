@@ -46,6 +46,7 @@
                     {{ form.social_username.label }}
                 </label>
                 {{ form.social_username }}
+                <p class="auth-help contact-username-help">Переконайтеся, що нік вказано без помилок перед надсиланням повідомлення</p>
                 {% for error in form.social_username.errors %}
                     <p class="auth-field-error">{{ error }}</p>
                 {% endfor %}

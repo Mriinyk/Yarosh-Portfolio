@@ -1311,6 +1311,22 @@ body.auth-site .site-main {
     animation: auth-flip-in 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.auth-card.is-flipping-out-forward {
+    animation: auth-flip-out-forward 620ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.auth-card.is-flipping-out-back {
+    animation: auth-flip-out-back 620ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.auth-card.is-flipping-in-forward {
+    animation: auth-flip-in-forward 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.auth-card.is-flipping-in-back {
+    animation: auth-flip-in-back 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .auth-logo-link {
     display: inline-flex;
     width: 5.5rem;
@@ -1428,15 +1444,18 @@ body.auth-site .site-main {
     margin-top: 0.3rem;
     border: 1px solid transparent;
     border-radius: 999px;
-    background: linear-gradient(120deg, #35702f, #8df178);
+    background: #62b44f;
+    background-image: none;
     color: #173313;
     font-weight: 700;
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .auth-submit:hover,
 .auth-submit:focus-visible {
     transform: translateY(-1px);
+    background: #70c85d;
+    background-image: none;
     box-shadow: 0 0 1rem rgba(53, 112, 47, 0.48);
 }
 
@@ -1488,6 +1507,44 @@ body.auth-site .site-main {
     }
 }
 
+@keyframes auth-flip-out-forward {
+    to {
+        opacity: 0;
+        transform: translateX(-12%) rotateY(-90deg) scale(0.94);
+    }
+}
+
+@keyframes auth-flip-out-back {
+    to {
+        opacity: 0;
+        transform: translateX(12%) rotateY(90deg) scale(0.94);
+    }
+}
+
+@keyframes auth-flip-in-forward {
+    from {
+        opacity: 0;
+        transform: translateX(12%) rotateY(-90deg) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0) scale(1);
+    }
+}
+
+@keyframes auth-flip-in-back {
+    from {
+        opacity: 0;
+        transform: translateX(-12%) rotateY(90deg) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0) scale(1);
+    }
+}
+
 @keyframes auth-glow-breathe {
     0%,
     100% {
@@ -1532,6 +1589,7 @@ html[data-theme="dark"] .auth-link {
 
 .contact-method-option {
     position: relative;
+    flex: 0 0 8rem;
 }
 
 .contact-method-option input {
@@ -1543,7 +1601,7 @@ html[data-theme="dark"] .auth-link {
 
 .contact-method-option label {
     display: inline-flex;
-    min-width: 8rem;
+    width: 100%;
     min-height: 2.9rem;
     align-items: center;
     justify-content: center;
@@ -1552,6 +1610,7 @@ html[data-theme="dark"] .auth-link {
     border-radius: 0.85rem;
     background: var(--auth-input);
     color: var(--nav-ink);
+    text-align: center;
     cursor: pointer;
     transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
@@ -3057,6 +3116,12 @@ html[data-theme="dark"] .photo-work-card:not(.is-gallery-dismissed):focus-within
     box-shadow:
         0 0 0.75rem rgba(239, 83, 80, 0.4),
         0 0 1.4rem rgba(239, 83, 80, 0.2);
+}
+
+html[data-theme="light"] .photo-delete-card .photo-editor-actions button,
+html[data-theme="light"] .photo-delete-card .photo-editor-actions button:hover,
+html[data-theme="light"] .photo-delete-card .photo-editor-actions button:focus-visible {
+    color: var(--nav-ink);
 }
 
 .photo-new-category-field[hidden] {
