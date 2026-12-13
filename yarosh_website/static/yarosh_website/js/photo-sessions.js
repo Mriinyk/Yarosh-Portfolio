@@ -650,6 +650,16 @@
                         return;
                     }
                     const result = await response.json();
+                    triggers
+                        .filter((trigger) => trigger.dataset.galleryUrl === url)
+                        .forEach((trigger) => {
+                            const card = trigger.closest(".photo-work-card");
+                            if (!card || !Array.isArray(result.images)) {
+                                return;
+                            }
+                            card.classList.toggle("has-multiple-images", result.images.length > 1);
+                            card.classList.toggle("has-single-image", result.images.length === 1);
+                        });
                     if (Array.isArray(result.images) && result.images.length) {
                         preloadedImages.set(url, result.images);
                         // Завантажуємо самі зображення в кеш браузера.
@@ -719,6 +729,11 @@
             const result = await response.json();
             if (!response.ok) {
                 throw new Error(result.error || "Не вдалося завантажити галерею.");
+            }
+            if (Array.isArray(result.images)) {
+                const card = coverTrigger.closest(".photo-work-card");
+                card?.classList.toggle("has-multiple-images", result.images.length > 1);
+                card?.classList.toggle("has-single-image", result.images.length === 1);
             }
             if (!Array.isArray(result.images) || result.images.length === 0) {
                 throw new Error("У цій фотосесії поки немає доступних фотографій.");
