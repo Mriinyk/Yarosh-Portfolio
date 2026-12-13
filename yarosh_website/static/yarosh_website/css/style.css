@@ -583,9 +583,37 @@ body.home-site .site-main {
     transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.photo-session-card.is-centered .photo-session-cover:hover img,
 .photo-session-card.is-centered .photo-session-cover:focus-visible img {
     transform: scale(1.045);
+}
+
+.photo-session-corner-icon {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    z-index: 1;
+    width: 2.8rem;
+    height: 2.8rem;
+    color: var(--accent);
+    filter: drop-shadow(0 0 0.3rem rgba(53, 112, 47, 0.95))
+        drop-shadow(0 0 0.7rem rgba(53, 112, 47, 0.7));
+    opacity: 0;
+    transition: opacity 220ms ease;
+}
+
+.photo-session-card.has-multiple-images .photo-session-corner-icon {
+    opacity: 1;
+}
+
+.photo-session-corner-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .photo-session-album-icon {
@@ -593,21 +621,80 @@ body.home-site .site-main {
     inset: 0;
     display: grid;
     background: rgba(0, 0, 0, 0.28);
-    color: #fff;
+    color: var(--accent);
     opacity: 0;
     place-items: center;
     transition: opacity 220ms ease, color 220ms ease;
 }
 
 .photo-session-album-icon svg {
-    width: clamp(2.5rem, 5vw, 3.5rem);
     filter: drop-shadow(0 0 0.8rem rgba(53, 112, 47, 0.54));
 }
 
-.photo-session-card.is-centered .photo-session-cover:hover .photo-session-album-icon,
+.photo-session-album-icon .photo-work-multiple-icon {
+    font-size: clamp(3rem, 6vw, 4rem);
+    line-height: 1;
+}
+
+.photo-session-album-icon .photo-work-single-icon {
+    display: none;
+    width: clamp(3rem, 6vw, 4rem);
+    height: clamp(3rem, 6vw, 4rem);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.photo-session-card.has-single-image .photo-session-album-icon .photo-work-multiple-icon {
+    display: none;
+}
+
+.photo-session-card.has-single-image .photo-session-album-icon .photo-work-single-icon {
+    display: block;
+}
+
 .photo-session-card.is-centered .photo-session-cover:focus-visible .photo-session-album-icon {
-    color: var(--accent);
     opacity: 1;
+}
+
+.photo-session-card.is-centered .photo-session-cover:focus-visible .photo-session-corner-icon {
+    opacity: 0;
+}
+
+.photo-session-card.is-gallery-dismissed .photo-session-cover:focus-visible .photo-session-album-icon {
+    opacity: 0;
+}
+
+.photo-session-card.is-gallery-dismissed.has-multiple-images .photo-session-cover:focus-visible .photo-session-corner-icon {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .photo-session-card.is-centered .photo-session-cover:hover img {
+        transform: scale(1.045);
+    }
+
+    .photo-session-card.is-centered .photo-session-cover:hover .photo-session-album-icon {
+        opacity: 1;
+    }
+
+    .photo-session-card.is-centered .photo-session-cover:hover .photo-session-corner-icon {
+        opacity: 0;
+    }
+
+    .photo-session-card.is-gallery-dismissed .photo-session-cover:hover img {
+        transform: none;
+    }
+
+    .photo-session-card.is-gallery-dismissed .photo-session-cover:hover .photo-session-album-icon {
+        opacity: 0;
+    }
+
+    .photo-session-card.is-gallery-dismissed.has-multiple-images .photo-session-cover:hover .photo-session-corner-icon {
+        opacity: 1;
+    }
 }
 
 .photo-session-card h3 {
@@ -1189,6 +1276,10 @@ html[data-theme="dark"] .photo-session-card.is-centered:hover {
         opacity: 1;
     }
 
+    .photo-session-cover:active .photo-session-corner-icon {
+        opacity: 0;
+    }
+
     .photo-gallery-modal {
         padding: 4rem 0.5rem 1rem;
     }
@@ -1231,6 +1322,7 @@ html[data-theme="dark"] .photo-session-card.is-centered:hover {
     .photo-session-cover,
     .photo-session-cover img,
     .photo-session-album-icon,
+    .photo-session-corner-icon,
     .photo-gallery-close,
     .photo-gallery-nav {
         transition-duration: 0.01ms;

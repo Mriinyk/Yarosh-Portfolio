@@ -653,7 +653,7 @@
                     triggers
                         .filter((trigger) => trigger.dataset.galleryUrl === url)
                         .forEach((trigger) => {
-                            const card = trigger.closest(".photo-work-card");
+                            const card = trigger.closest(".photo-work-card, .photo-session-card");
                             if (!card || !Array.isArray(result.images)) {
                                 return;
                             }
@@ -731,7 +731,7 @@
                 throw new Error(result.error || "Не вдалося завантажити галерею.");
             }
             if (Array.isArray(result.images)) {
-                const card = coverTrigger.closest(".photo-work-card");
+                const card = coverTrigger.closest(".photo-work-card, .photo-session-card");
                 card?.classList.toggle("has-multiple-images", result.images.length > 1);
                 card?.classList.toggle("has-single-image", result.images.length === 1);
             }
