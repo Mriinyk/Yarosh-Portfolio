@@ -475,6 +475,7 @@
     let galleryFlightTimer = null;
     let galleryClosing = false;
     let galleryCloseTimer = null;
+    const galleryImageCounts = new Map();
     const navHighlightTimers = new Map();
 
     const highlightNavigationButton = (button) => {
@@ -639,7 +640,20 @@
     // галереї фото з'являлися миттєво, без очікування мережі.
     const preloadGalleries = async () => {
         const triggers = Array.from(document.querySelectorAll("[data-gallery-url]"));
-        const urls = [...new Set(triggers.map((trigger) => trigger.dataset.galleryUrl))];
+        triggers.forEach((trigger) => {
+            const count = galleryImageCounts.get(trigger.dataset.galleryUrl);
+            const card = trigger.closest(".photo-work-card, .photo-session-card");
+            if (count !== undefined && card) {
+                card.classList.remove("is-gallery-count-pending");
+                card.classList.toggle("has-multiple-images", count > 1);
+                card.classList.toggle("has-single-image", count === 1);
+            }
+        });
+        const urls = [...new Set(
+            triggers
+                .map((trigger) => trigger.dataset.galleryUrl)
+                .filter((url) => !galleryImageCounts.has(url)),
+        )];
         await Promise.all(
             urls.map(async (url) => {
                 try {
@@ -650,6 +664,9 @@
                         return;
                     }
                     const result = await response.json();
+                    if (Array.isArray(result.images)) {
+                        galleryImageCounts.set(url, result.images.length);
+                    }
                     triggers
                         .filter((trigger) => trigger.dataset.galleryUrl === url)
                         .forEach((trigger) => {
@@ -657,6 +674,7 @@
                             if (!card || !Array.isArray(result.images)) {
                                 return;
                             }
+                            card.classList.remove("is-gallery-count-pending");
                             card.classList.toggle("has-multiple-images", result.images.length > 1);
                             card.classList.toggle("has-single-image", result.images.length === 1);
                         });
@@ -717,6 +735,7 @@
         const preloaded = preloadedImages.get(galleryUrl);
         if (preloaded) {
             images = preloaded;
+            galleryImageCounts.set(galleryUrl, preloaded.length);
             showImage(0);
             animateGalleryOpen(coverTrigger);
             return;
@@ -731,7 +750,9 @@
                 throw new Error(result.error || "Не вдалося завантажити галерею.");
             }
             if (Array.isArray(result.images)) {
+                galleryImageCounts.set(galleryUrl, result.images.length);
                 const card = coverTrigger.closest(".photo-work-card, .photo-session-card");
+                card?.classList.remove("is-gallery-count-pending");
                 card?.classList.toggle("has-multiple-images", result.images.length > 1);
                 card?.classList.toggle("has-single-image", result.images.length === 1);
             }
@@ -1005,4 +1026,5 @@
     } else {
         preloadGalleries();
     }
+    document.addEventListener("photos:grid-updated", preloadGalleries);
 })();

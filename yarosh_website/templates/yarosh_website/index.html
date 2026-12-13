@@ -32,7 +32,7 @@
             <div class="photo-sessions-carousel is-measuring" data-session-carousel tabindex="0"
                  aria-label="Карусель нових фотосесій">
                 {% for photo_session in photo_sessions %}
-                    <article class="photo-session-card" data-session-card
+                    <article class="photo-session-card is-gallery-count-pending" data-session-card
                              data-session-id="{{ photo_session.pk }}"
                              data-gallery-url="{% url 'photo_session_gallery' photo_session.pk %}">
                         <button class="photo-session-cover" type="button"

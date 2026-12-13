@@ -52,7 +52,7 @@
 
     <div class="photo-session-grid">
         {% for photo_session in photo_sessions %}
-            <article class="photo-work-card" id="photoshoot-{{ photo_session.pk }}"
+            <article class="photo-work-card is-gallery-count-pending" id="photoshoot-{{ photo_session.pk }}"
                      data-gallery-url="{% url 'photo_session_gallery' photo_session.pk %}">
                 <button class="photo-work-cover" type="button"
                         aria-label="Відкрити альбом: {{ photo_session.title }}">

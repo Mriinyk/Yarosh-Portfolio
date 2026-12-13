@@ -601,7 +601,8 @@ body.home-site .site-main {
     transition: opacity 220ms ease;
 }
 
-.photo-session-card.has-multiple-images .photo-session-corner-icon {
+.photo-session-card.has-multiple-images .photo-session-corner-icon,
+.photo-session-card.is-gallery-count-pending .photo-session-corner-icon {
     opacity: 1;
 }
 
@@ -2329,7 +2330,8 @@ html[data-theme="dark"] .auth-link {
     transition: opacity 220ms ease;
 }
 
-.photo-work-card.has-multiple-images .photo-work-cover-corner-icon {
+.photo-work-card.has-multiple-images .photo-work-cover-corner-icon,
+.photo-work-card.is-gallery-count-pending .photo-work-cover-corner-icon {
     opacity: 1;
 }
 
